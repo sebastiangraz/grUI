@@ -1,0 +1,22 @@
+:root {
+  --body: 14px;
+}
+
+body {
+  font-size: var(--body);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 88%;
+  max-width: 40rem;
+  margin: 4rem auto;
+}
+
+h1 {
+  font-size: calc(var(--body));
+  text-transform: uppercase;
+  font-weight: normal;
+}

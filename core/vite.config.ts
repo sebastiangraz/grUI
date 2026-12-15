@@ -8,7 +8,7 @@ export default defineConfig({
       fileName: "index",
     },
     rolldownOptions: {
-      external: [/^react(-dom)?($|\/)/],
+      external: [/^react(-dom)?($|\/)/, /^@base-ui\/react($|\/)/],
     },
   },
 });

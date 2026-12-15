@@ -1,0 +1,48 @@
+/* oxfmt-ignore */
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; interpolate-size: allow-keywords;  scrollbar-gutter: stable; }
+  body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img, picture, video, canvas, svg { display: block; max-width: 100%; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  :is(h1, h2, h3, h4, h5, h6, p) { overflow-wrap: break-word; }
+  :is(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+:root {
+  color-scheme: light dark;
+  view-transition-name: none;
+  --bg: light-dark(hsl(156, 20%, 94%), hsl(150, 10%, 5.75%));
+  --fg: light-dark(hsl(152, 74%, 5%), hsl(150, 40%, 87%));
+  --radius: 1rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.input {
+  --input-edge: 0.75px;
+  font: inherit;
+  color: inherit;
+  border: none;
+  box-shadow: 0 var(--input-edge) 0 0 color-mix(in srgb, var(--fg) 6%, transparent) inset;
+  border-radius: var(--radius);
+  corner-shape: superellipse(1.45);
+  appearance: none;
+  background:
+    radial-gradient(
+        farthest-side at top center,
+        color-mix(in srgb, var(--fg) 2%, var(--bg)) -20%,
+        color-mix(in srgb, var(--fg) 5%, var(--bg)) 100%
+      )
+      top center / max(10rem, 160%) 100% no-repeat,
+    color-mix(in srgb, var(--fg) 5%, var(--bg));
+
+  @media (resolution >= 2x) {
+    --input-edge: 1px;
+  }
+}

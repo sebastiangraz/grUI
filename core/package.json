@@ -21,6 +21,9 @@
     "build": "vite build && tsc --emitDeclarationOnly",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0"
+  },
   "devDependencies": {
     "@types/react": "catalog:",
     "react": "catalog:",

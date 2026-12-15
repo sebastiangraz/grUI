@@ -1,0 +1,90 @@
+.trigger {
+  position: relative;
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  min-height: 2.5rem;
+  text-align: left;
+  cursor: pointer;
+  &:hover .caret {
+    color: color-mix(in srgb, var(--fg) 58%, var(--bg));
+  }
+}
+
+.caret {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 0.5rem;
+  height: auto;
+  color: color-mix(in srgb, var(--fg) 36%, var(--bg));
+  pointer-events: none;
+}
+
+.positioner {
+  z-index: 10;
+  outline: none;
+}
+
+.popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  border-radius: calc(var(--radius) + 0.5rem + 1px);
+  padding: 0.5rem;
+  outline: none;
+  transition: opacity 150ms;
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+  &[data-side="none"] {
+    min-width: calc(var(--anchor-width) + 1rem);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  min-height: 2.5rem;
+  border-radius: var(--radius);
+  corner-shape: superellipse(1.45);
+  cursor: default;
+  color: color-mix(in srgb, var(--fg) 58%, var(--bg));
+  outline: 1px solid transparent;
+  user-select: none;
+  transition:
+    color 0.125s ease,
+    outline 0.2s ease,
+    background 0s 150ms allow-discrete,
+    box-shadow 0s 150ms;
+  &[data-highlighted] {
+    color: var(--fg);
+  }
+  &:hover:not([data-selected]) {
+    cursor: pointer;
+  }
+  &[data-selected] {
+    box-shadow:
+      inset 1px 0.75px 0 0 color-mix(in srgb, var(--fg) 6%, transparent),
+      inset -1px -0.75px 1px -0.5px color-mix(in srgb, var(--fg) 12%, transparent);
+    background-color: color-mix(in srgb, var(--fg) 5%, var(--bg));
+    background-image:
+      radial-gradient(
+        farthest-side at 30% 10%,
+        color-mix(in srgb, var(--fg) 5%, var(--bg)) 40%,
+        color-mix(in srgb, var(--fg) 12%, transparent) 130%
+      ),
+      radial-gradient(
+        farthest-corner at 70% 60%,
+        color-mix(in srgb, var(--fg) 5%, var(--bg)) 55%,
+        color-mix(in srgb, var(--fg) 6%, transparent) 110%
+      );
+    background-blend-mode: lighten;
+    background-position: 50% 20%;
+    background-size:
+      max(8rem, 100%) 100%,
+      max(5rem, 100%) 100%;
+    background-repeat: no-repeat;
+    color: var(--fg);
+  }
+}
