@@ -1,0 +1,29 @@
+{
+  "name": "@grui/client",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "dev": "bun --bun vite dev",
+    "build": "bun --bun vite build && tsc --noEmit",
+    "preview": "bun --bun vite preview",
+    "start": "bun --bun srvx --prod -s ../client dist/server/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@grui/core": "workspace:*",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@tanstack/react-start": "^1.170.1",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "srvx": "^1.0.10",
+    "vite": "catalog:"
+  }
+}
