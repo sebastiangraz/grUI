@@ -9,7 +9,6 @@
     "catalog": {
       "@types/react": "^19.3.4",
       "@types/react-dom": "^19.3.0",
-      "@vitejs/plugin-react": "^6.3.1",
       "react": "^19.3.1",
       "react-dom": "^19.3.1",
       "vite": "^8.4.4"
@@ -22,8 +21,8 @@
     "typecheck": "bun --filter '*' typecheck",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check",
+    "fmt": "oxfmt '!**/routeTree.gen.ts'",
+    "fmt:check": "oxfmt --check '!**/routeTree.gen.ts'",
     "check": "bun run fmt:check && bun run lint && bun run typecheck"
   },
   "devDependencies": {

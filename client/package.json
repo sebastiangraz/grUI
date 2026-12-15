@@ -2,7 +2,6 @@
   "name": "@grui/client",
   "private": true,
   "type": "module",
-  "sideEffects": false,
   "scripts": {
     "dev": "bun --bun vite dev",
     "build": "bun --bun vite build && tsc --noEmit",
@@ -19,10 +18,9 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
+    "@vitejs/plugin-react": "^6.3.1",
     "srvx": "^1.0.10",
     "vite": "catalog:"
   }
