@@ -11,8 +11,6 @@
 }
 
 :root {
-  color-scheme: light dark;
-  view-transition-name: none;
   --bg: light-dark(hsl(156, 20%, 94%), hsl(150, 10%, 5.75%));
   --fg: light-dark(hsl(152, 74%, 5%), hsl(150, 40%, 87%));
   --radius: 1rem;
